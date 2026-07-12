@@ -1,0 +1,419 @@
+:root {
+  --fonte-marca: "Fraunces", Georgia, serif;
+  --fonte-corpo: "Outfit", sans-serif;
+  --cor-texto: #f7f4ef;
+  --cor-texto-suave: rgba(247, 244, 239, 0.78);
+  --cor-vidro: rgba(255, 255, 255, 0.14);
+  --cor-vidro-borda: rgba(255, 255, 255, 0.28);
+  --cor-sombra: rgba(12, 18, 28, 0.35);
+  --raio: 1.5rem;
+  --transicao: 0.45s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--fonte-corpo);
+  color: var(--cor-texto);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  position: relative;
+  overflow-x: hidden;
+  background: #1a2a3a;
+  transition: background-color var(--transicao);
+}
+
+.camada-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: opacity 0.7s ease, background-image 0.7s ease;
+}
+
+.camada-fundo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(12, 24, 38, 0.55) 0%,
+    rgba(18, 32, 48, 0.45) 45%,
+    rgba(8, 16, 28, 0.65) 100%
+  );
+}
+
+/* Temas dinâmicos por condição climática */
+.tema-padrao .camada-fundo {
+  background-image: linear-gradient(145deg, #3d6b8c, #1e3a52 55%, #0f2436);
+}
+
+.tema-clear .camada-fundo {
+  background-image:
+    linear-gradient(160deg, rgba(255, 196, 90, 0.35), rgba(56, 120, 180, 0.25)),
+    url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1600&q=80");
+}
+
+.tema-clouds .camada-fundo {
+  background-image:
+    linear-gradient(160deg, rgba(90, 110, 130, 0.45), rgba(40, 55, 75, 0.5)),
+    url("https://images.unsplash.com/photo-1534088568598-a0ac44e33b1c?auto=format&fit=crop&w=1600&q=80");
+}
+
+.tema-rain .camada-fundo,
+.tema-drizzle .camada-fundo {
+  background-image:
+    linear-gradient(160deg, rgba(30, 50, 75, 0.65), rgba(20, 35, 55, 0.55)),
+    url("https://images.unsplash.com/photo-1519692933481-e162a57d6721?auto=format&fit=crop&w=1600&q=80");
+}
+
+.tema-thunderstorm .camada-fundo {
+  background-image:
+    linear-gradient(160deg, rgba(20, 18, 40, 0.7), rgba(35, 30, 55, 0.55)),
+    url("https://images.unsplash.com/photo-1605727216801-e27ce1d0cc28?auto=format&fit=crop&w=1600&q=80");
+}
+
+.tema-snow .camada-fundo {
+  background-image:
+    linear-gradient(160deg, rgba(200, 220, 235, 0.35), rgba(140, 170, 200, 0.4)),
+    url("https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=1600&q=80");
+}
+
+.tema-mist .camada-fundo,
+.tema-smoke .camada-fundo,
+.tema-haze .camada-fundo,
+.tema-fog .camada-fundo,
+.tema-dust .camada-fundo,
+.tema-sand .camada-fundo,
+.tema-ash .camada-fundo {
+  background-image:
+    linear-gradient(160deg, rgba(150, 155, 160, 0.4), rgba(90, 100, 110, 0.5)),
+    url("https://images.unsplash.com/photo-1487621167305-5d248087c724?auto=format&fit=crop&w=1600&q=80");
+}
+
+.tema-tornado .camada-fundo,
+.tema-squall .camada-fundo {
+  background-image:
+    linear-gradient(160deg, rgba(40, 40, 50, 0.7), rgba(70, 65, 80, 0.55)),
+    url("https://images.unsplash.com/photo-1527482797697-8795b05a13fe?auto=format&fit=crop&w=1600&q=80");
+}
+
+.conteudo {
+  width: min(100%, 28rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cabecalho {
+  text-align: center;
+  animation: surgir 0.7s ease both;
+}
+
+.marca {
+  font-family: var(--fonte-marca);
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-shadow: 0 8px 24px var(--cor-sombra);
+}
+
+.subtitulo {
+  margin-top: 0.5rem;
+  color: var(--cor-texto-suave);
+  font-weight: 300;
+  font-size: 1rem;
+}
+
+.formulario-busca {
+  animation: surgir 0.7s ease 0.08s both;
+}
+
+.caixa-busca {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.45rem 0.45rem 1rem;
+  border-radius: 999px;
+  background: var(--cor-vidro);
+  border: 1px solid var(--cor-vidro-borda);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 40px var(--cor-sombra);
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.caixa-busca:focus-within {
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 16px 48px rgba(12, 18, 28, 0.45);
+}
+
+#campoCidade {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.65rem 0;
+}
+
+#campoCidade::placeholder {
+  color: rgba(247, 244, 239, 0.55);
+}
+
+.botao-busca {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--cor-texto);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.botao-busca:hover {
+  background: rgba(255, 255, 255, 0.32);
+  transform: scale(1.05);
+}
+
+.botao-busca:active {
+  transform: scale(0.96);
+}
+
+.painel-clima,
+.painel-erro,
+.painel-carregando {
+  border-radius: var(--raio);
+  background: var(--cor-vidro);
+  border: 1px solid var(--cor-vidro-borda);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 18px 50px var(--cor-sombra);
+  padding: 1.75rem 1.5rem;
+}
+
+.painel-clima {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  animation: fadeEntrada 0.55s ease both;
+}
+
+.cabecalho-clima {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cidade-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.bandeira-pais {
+  width: 2.5rem;
+  height: 1.85rem;
+  object-fit: cover;
+  border-radius: 0.35rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.nome-cidade {
+  font-family: var(--fonte-marca);
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.icone-clima {
+  width: 5.5rem;
+  height: 5.5rem;
+  display: grid;
+  place-items: center;
+  font-size: 3.75rem;
+  line-height: 1;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
+  flex-shrink: 0;
+}
+
+.temperatura {
+  font-size: clamp(3.5rem, 12vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.descricao-clima {
+  font-size: 1.15rem;
+  color: var(--cor-texto-suave);
+  text-transform: capitalize;
+  margin-bottom: 0.5rem;
+}
+
+.indicadores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.indicador {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.indicador i {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.85rem;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 1rem;
+}
+
+.rotulo-indicador {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: 0.15rem;
+}
+
+.valor-indicador {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.painel-erro {
+  text-align: center;
+  animation: fadeEntrada 0.45s ease both;
+}
+
+.painel-erro i {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.9;
+}
+
+.painel-erro h2 {
+  font-family: var(--fonte-marca);
+  font-size: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.painel-erro p {
+  color: var(--cor-texto-suave);
+}
+
+.painel-carregando {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  animation: fadeEntrada 0.35s ease both;
+}
+
+.spinner {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.rotulo-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes fadeEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 420px) {
+  body {
+    padding: 1rem;
+  }
+
+  .painel-clima,
+  .painel-erro,
+  .painel-carregando {
+    padding: 1.35rem 1.15rem;
+  }
+
+  .icone-clima {
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 3rem;
+  }
+
+  .indicadores {
+    gap: 0.5rem;
+  }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Previsão do Tempo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body class="tema-padrao">
+    <div class="camada-fundo" id="camadaFundo" aria-hidden="true"></div>
+
+    <main class="conteudo">
+      <header class="cabecalho">
+        <h1 class="marca">Previsão do Tempo</h1>
+        <p class="subtitulo">Consulte o clima de qualquer cidade do mundo</p>
+      </header>
+
+      <form class="formulario-busca" id="formularioBusca" autocomplete="off">
+        <label class="rotulo-visually-hidden" for="campoCidade">Nome da cidade</label>
+        <div class="caixa-busca">
+          <input
+            type="text"
+            id="campoCidade"
+            name="cidade"
+            placeholder="Digite uma cidade (ex: São Paulo)"
+            spellcheck="false"
+            required
+          />
+          <button type="submit" class="botao-busca" id="botaoBusca" aria-label="Buscar clima">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+      </form>
+
+      <section
+        class="painel-clima oculto"
+        id="painelClima"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <div class="cabecalho-clima">
+          <div class="cidade-info">
+            <img
+              class="bandeira-pais"
+              id="bandeiraPais"
+              src=""
+              alt="Bandeira do país"
+              width="40"
+              height="30"
+            />
+            <h2 class="nome-cidade" id="nomeCidade"></h2>
+          </div>
+          <i class="icone-clima fa-solid fa-cloud-sun" id="iconeClima" aria-hidden="true"></i>
+        </div>
+
+        <p class="temperatura" id="temperaturaAtual"></p>
+        <p class="descricao-clima" id="descricaoClima"></p>
+
+        <div class="indicadores">
+          <div class="indicador">
+            <i class="fa-solid fa-droplet" aria-hidden="true"></i>
+            <div>
+              <span class="rotulo-indicador">Umidade</span>
+              <span class="valor-indicador" id="umidade"></span>
+            </div>
+          </div>
+          <div class="indicador">
+            <i class="fa-solid fa-wind" aria-hidden="true"></i>
+            <div>
+              <span class="rotulo-indicador">Vento</span>
+              <span class="valor-indicador" id="velocidadeVento"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="painel-erro oculto" id="painelErro" role="alert" aria-live="assertive">
+        <i class="fa-solid fa-cloud-moon" aria-hidden="true"></i>
+        <h2 id="tituloErro">Cidade não encontrada!</h2>
+        <p id="mensagemErro">Verifique o nome digitado e tente novamente.</p>
+      </section>
+
+      <section class="painel-carregando oculto" id="painelCarregando" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Buscando previsão...</p>
+      </section>
+    </main>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
